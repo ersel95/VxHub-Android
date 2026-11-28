@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+- `VxHubConfig.collectCarrierRegion` (default `true`): `false` sends an empty `carrier_region`
+  instead of the mobile network's country, for apps whose Play Data safety form lists no
+  location data.
+
 ## 0.1.0 — 2026-11-07
 
 First release of VxHub for Android, feature-matched with VxHub for iOS

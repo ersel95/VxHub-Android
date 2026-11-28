@@ -29,7 +29,7 @@ internal class DeviceConfig(
     val installedApps: Map<String, Boolean>,
 ) {
     companion object {
-        fun collect(context: Context): DeviceConfig {
+        fun collect(context: Context, carrierRegion: Boolean = true): DeviceConfig {
             val resources = context.resources
             val metrics = resources.displayMetrics
             val locale = ConfigurationCompat.getLocales(resources.configuration)[0] ?: Locale.getDefault()
@@ -44,7 +44,7 @@ internal class DeviceConfig(
                 resolution = "${metrics.widthPixels}x${metrics.heightPixels}",
                 dpi = metrics.densityDpi.toString(),
                 countryCode = locale.country.takeIf { it.isNotBlank() } ?: "xx",
-                carrierRegion = runCatching {
+                carrierRegion = if (!carrierRegion) "" else runCatching {
                     context.getSystemService<TelephonyManager>()?.networkCountryIso?.uppercase(Locale.ROOT)
                 }.getOrNull().orEmpty(),
                 deviceLanguage = locale.language.takeIf { it.isNotBlank() } ?: "en",
