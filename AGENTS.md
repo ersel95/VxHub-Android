@@ -77,9 +77,11 @@ locks those apps out. A vendor SDK with newer metadata stays `implementation` (F
 
 ## Porting from iOS
 
-The port matches iOS `light-mode` at `1d5f9d1`: the branch every iOS app builds from, which since
-2026-11-07 holds accounts, coins and purchase verification together. To catch up with newer iOS
-work, diff from it (`git -C "../VxHub - iOS" diff 1d5f9d1 origin/light-mode -- Sources`), port
+The port matches iOS `light-mode` at `db5bbbd`: the branch every iOS app builds from, which since
+2026-11-07 holds accounts, coins and purchase verification together. (`db5bbbd` gave iOS the
+offline start Android already had: last-known premium/balance/remote config on disk, `start()` and
+a returning network retry a failed cold start; nothing to port back.) To catch up with newer iOS
+work, diff from it (`git -C "../VxHub - iOS" diff db5bbbd origin/light-mode -- Sources`), port
 each change, then update the hash here.
 
 | iOS (`Sources/`) | Android |
