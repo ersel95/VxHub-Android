@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `VxHubConfig.collectInstalledApps` (default `true`): `false` never checks for the five social
+  apps and sends an empty `installed_apps`, for apps whose Play Data safety form lists no
+  installed apps.
+
 ## 0.1.1 — 2026-11-29
 
 - `VxHubConfig.collectCarrierRegion` (default `true`): `false` sends an empty `carrier_region`

@@ -29,7 +29,7 @@ internal class DeviceConfig(
     val installedApps: Map<String, Boolean>,
 ) {
     companion object {
-        fun collect(context: Context, carrierRegion: Boolean = true): DeviceConfig {
+        fun collect(context: Context, carrierRegion: Boolean = true, installedApps: Boolean = true): DeviceConfig {
             val resources = context.resources
             val metrics = resources.displayMetrics
             val locale = ConfigurationCompat.getLocales(resources.configuration)[0] ?: Locale.getDefault()
@@ -50,7 +50,7 @@ internal class DeviceConfig(
                 deviceLanguage = locale.language.takeIf { it.isNotBlank() } ?: "en",
                 appVersion = appVersionName(context),
                 packageName = context.packageName,
-                installedApps = installedApps(context.packageManager),
+                installedApps = if (installedApps) installedApps(context.packageManager) else emptyMap(),
             )
         }
 

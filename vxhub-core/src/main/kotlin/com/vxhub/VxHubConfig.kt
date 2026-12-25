@@ -26,6 +26,11 @@ package com.vxhub
  * @property collectCarrierRegion send the mobile network's country (`TelephonyManager.networkCountryIso`)
  *   as `carrier_region` with device registration. On by default (iOS sends its carrier's country
  *   too); turn it off when the app's Data safety form should not list approximate location.
+ * @property collectInstalledApps check whether five social apps (Facebook, Instagram, Snapchat, TikTok,
+ *   WhatsApp) are installed and send the answers as `installed_apps` with device registration. On by
+ *   default, as on iOS; `false` never asks the system and sends an empty list, for apps whose Data
+ *   safety form should not list installed apps. The `<queries>` entries of the SDK manifest stay; an
+ *   app that does not want them either removes them with `tools:node="remove"`.
  */
 public class VxHubConfig(
     public val hubId: String,
@@ -36,6 +41,7 @@ public class VxHubConfig(
     public val retryInitializationAutomatically: Boolean = true,
     public val nonConsumableProductIds: Set<String> = emptySet(),
     public val collectCarrierRegion: Boolean = true,
+    public val collectInstalledApps: Boolean = true,
 ) {
     init {
         require(UUID_V4.matches(hubId)) {
@@ -46,7 +52,7 @@ public class VxHubConfig(
     override fun toString(): String =
         "VxHubConfig(hubId=$hubId, environment=$environment, logLevel=$logLevel, " +
             "collectAdvertisingId=$collectAdvertisingId, autoStartOnForeground=$autoStartOnForeground, " +
-            "collectCarrierRegion=$collectCarrierRegion)"
+            "collectCarrierRegion=$collectCarrierRegion, collectInstalledApps=$collectInstalledApps)"
 
     private companion object {
         // Same check the backend applies to X-Hub-Id: anything else is answered with 400.

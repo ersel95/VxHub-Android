@@ -236,7 +236,7 @@ internal class VxHubEngine(
         purchases.publishOwnedNonConsumables()
         auth.restoreStoredSession()
         withContext(Dispatchers.IO) {
-            if (device == null) device = DeviceConfig.collect(app, config.collectCarrierRegion)
+            if (device == null) device = DeviceConfig.collect(app, config.collectCarrierRegion, config.collectInstalledApps)
             if (config.collectAdvertisingId && advertisingId == null) advertisingId = readAdvertisingId(app)
         }
         localizer.loadCached()
@@ -279,7 +279,7 @@ internal class VxHubEngine(
     // region Registration
 
     suspend fun registerDevice(): DeviceRegisterResponseDto {
-        val d = device ?: withContext(Dispatchers.IO) { DeviceConfig.collect(app, config.collectCarrierRegion) }.also { device = it }
+        val d = device ?: withContext(Dispatchers.IO) { DeviceConfig.collect(app, config.collectCarrierRegion, config.collectInstalledApps) }.also { device = it }
         val firebaseId = VxProviderRegistry.firebase?.takeIf { it.isConfigured }
             ?.let { withTimeoutOrNull(FIREBASE_ID_TIMEOUT_MS) { runCatching { it.appInstanceId() }.getOrNull() } }
         val push = VxProviderRegistry.push
