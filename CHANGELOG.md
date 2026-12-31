@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-31
+
+- `VxHubConfig.collectInstalledApps` (default `true`): `false` never checks for the five social
+  apps and sends an empty `installed_apps`, for apps whose Play Data safety form lists no
+  installed apps.
+
 ## 0.2.0 — 2026-12-31
 
 - New module `vxhub-crash`: VxHub's own crash reporting. Exceptions on every Android version, ANRs from
