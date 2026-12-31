@@ -129,10 +129,11 @@ class CrashTest {
     fun `a crash is told at the next start, and kept while the server fails`() {
         val seen = Collections.synchronizedList(mutableListOf<Pair<String, JSONObject>>())
         var status = 500
+        var enabled = true
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/") { call ->
             seen += call.requestURI.path.substringAfterLast('/') to JSONObject(call.requestBody.reader().readText())
-            val answer = """{"enabled":true}""".toByteArray()
+            val answer = """{"enabled":$enabled}""".toByteArray()
             call.sendResponseHeaders(status, answer.size.toLong())
             call.responseBody.use { it.write(answer) }
         }
@@ -173,8 +174,22 @@ class CrashTest {
             assertThat(report.toString()).doesNotContain("secret")
             assertThat(report.getJSONArray("steps").getJSONObject(0).getString("text")).isEqualTo("opened [e-mail]")
 
+            // Switched off in the panel: this run hears it, the next one obeys and still asks.
+            enabled = false
             start()
             wait(8)
+            val untouched = Thread.UncaughtExceptionHandler { _, _ -> }
+            Thread.setDefaultUncaughtExceptionHandler(untouched)
+            enabled = true
+            val off = Session(context, options)
+            assertThat(off.begin()).isFalse()
+            assertThat(Thread.getDefaultUncaughtExceptionHandler()).isSameInstanceAs(untouched)
+            off.record(IllegalStateException())
+            wait(9)
+            start()
+            wait(10)
+            assertThat(seen.drop(7).map { it.first }.toSet()).containsExactly("launches")
+            assertThat(Thread.getDefaultUncaughtExceptionHandler()).isNotSameInstanceAs(untouched)
         } finally {
             Thread.setDefaultUncaughtExceptionHandler(before)
             server.stop(0)

@@ -180,8 +180,8 @@ panel at the next start. It does not need `vxhub-core`.
    `VxCrash.record(error)`. **Never pass text that a person typed.**
 5. No `-renamesourcefileattribute` in the app's rules: R8 puts the id of the mapping there, and VxHub finds
    the mapping by it.
-6. After each store build, or the panel shows "symbols missing" and no lines (the command is in the
-   VxHubCrash-iOS repository and serves both platforms):
+6. After each store build, or the panel shows "symbols missing" and no lines (the script is in the
+   private repository `ersel95/VxHubCrash-iOS` and serves both platforms; it needs the upload key):
 
    ```sh
    tools/upload.sh app/build/outputs/mapping/release/mapping.txt --app <hub app id> --version <version>

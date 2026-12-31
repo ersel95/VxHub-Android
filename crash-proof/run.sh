@@ -1,7 +1,8 @@
 #!/bin/zsh
 # From a crash to its line in VxHub: the proof app dies in every way, and sends the reports itself at its next start.
 #   crash-proof/run.sh <adb serial> <server> <hub app id> [upload.sh of VxHubCrash-iOS]
-# Then look at the groups of that app: each has the line marked `CRASH <kind>` in ProofActivity.kt; `early` counts with `main`.
+# Then look at the groups of that app: each has the line marked `CRASH <kind>` in ProofActivity.kt.
+# `early` has the line of `main` but is a group of its own: another function called it.
 # `native` has no line (sent from outside the code), `anr` needs Android 11, `native` Android 12.
 cd ${0:A:h}; serial=$1 server=$2 hub=$3 upload=${4:-../../VxHubCrash-iOS/tools/upload.sh} id=com.vxhub.crash.proof
 [[ -n $hub ]] || { print 'run.sh <adb serial> <server> <hub app id>' >&2; exit 1 }
