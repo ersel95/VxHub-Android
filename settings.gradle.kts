@@ -29,6 +29,7 @@ include(
     ":vxhub-appsflyer",
     ":vxhub-onesignal",
     ":vxhub-sentry",
+    ":vxhub-crash",
     ":vxhub-facebook",
     ":vxhub-google-signin",
     ":vxhub-media",
@@ -37,4 +38,4 @@ include(
 )
 
 // Not published.
-include(":sample")
+include(":sample", ":crash-proof")

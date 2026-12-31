@@ -17,7 +17,7 @@ dependencies {
     constraints {
         listOf(
             "vxhub", "vxhub-core", "vxhub-ui", "vxhub-revenuecat", "vxhub-firebase", "vxhub-amplitude",
-            "vxhub-appsflyer", "vxhub-onesignal", "vxhub-sentry", "vxhub-facebook", "vxhub-google-signin", "vxhub-media",
+            "vxhub-appsflyer", "vxhub-onesignal", "vxhub-sentry", "vxhub-crash", "vxhub-facebook", "vxhub-google-signin", "vxhub-media",
         ).forEach { api("$publishGroup:$it:$publishVersion") }
     }
 }

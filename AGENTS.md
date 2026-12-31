@@ -16,9 +16,11 @@ vxhub-core/           public API (com.vxhub.VxHub), network, storage, purchases,
 vxhub-ui/             Compose screens: paywall/ promo/ store/ support/ auth/ banner/ web/;
                       internal/ holds what they share (VxMarkup, screen helpers, strings)
 vxhub-<vendor>/       one satellite per third-party SDK, registered through AndroidX Startup
+vxhub-crash/          own crash reporting; depends on no other module, starts first
 vxhub/                umbrella = core + ui + revenuecat + firebase (iOS's VxHub product)
 vxhub-bom/            version alignment
 sample/               the reference integration (not published)
+crash-proof/          dies in every way; run.sh sends the reports to a server (not published)
 ```
 
 Core never links a vendor SDK. Satellites implement the interfaces in

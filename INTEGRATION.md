@@ -161,3 +161,33 @@ a rejected session calls `onUserSessionExpired()`.
   session instead of signing the person out.
 - **Last-known state** (premium, balance, remote config) is restored from disk before the network
   answers.
+
+## Crash reporting
+
+`vxhub-crash` records exceptions, ANRs (Android 11+) and native crashes (Android 12+) and sends them to the
+panel at the next start. It does not need `vxhub-core`.
+
+1. `implementation("com.github.ersel95.VxHub-Android:vxhub-crash")`
+2. The first line of `Application.onCreate`, before `VxHub`:
+
+   ```kotlin
+   VxCrash.start(this, hubId = "<hub app id>")
+   ```
+
+   Debuggable builds record nothing unless `inDebug = true`.
+3. When VxHub knows the device: `VxCrash.setDevice(vid)`.
+4. Useful, not needed: `VxCrash.log("opened the board")`, `VxCrash.setKey("theme", "dark")`,
+   `VxCrash.record(error)`. **Never pass text that a person typed.**
+5. No `-renamesourcefileattribute` in the app's rules: R8 puts the id of the mapping there, and VxHub finds
+   the mapping by it.
+6. After each store build, or the panel shows "symbols missing" and no lines (the command is in the
+   VxHubCrash-iOS repository and serves both platforms):
+
+   ```sh
+   tools/upload.sh app/build/outputs/mapping/release/mapping.txt --app <hub app id> --version <version>
+   ```
+
+7. Play Console → Data safety: *Crash logs* and *Device or other IDs*, collected, for app functionality.
+
+Switch it off without a release: remote config `vx_crash` = `{"enabled": false}`; every app obeys from its
+second start on.

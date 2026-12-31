@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-31
+
+- New module `vxhub-crash`: VxHub's own crash reporting. Exceptions on every Android version, ANRs from
+  Android 11, native crashes from Android 12, sent at the next start; `VxCrash.log`, `setKey` and
+  `record` add steps, keys and handled errors. Independent of the other modules. See INTEGRATION.md.
+
 ## 0.1.1 — 2026-11-29
 
 - `VxHubConfig.collectCarrierRegion` (default `true`): `false` sends an empty `carrier_region`
